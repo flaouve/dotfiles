@@ -195,6 +195,7 @@
       - curl
       - wget
       - dnf-automatic
+      - sops
 
     state: present
 
