@@ -1,5 +1,4 @@
 ---
-
 - name: Manage and Configure Workstation Dotfiles
   hosts: all
   vars_files:
@@ -54,7 +53,7 @@
       ansible.builtin.include_tasks: roles/tailscale.yml
       tags: tailscale
       when: inventory_hostname in groups['Servers']
-    
+
     - name: Enable and configure virtualization services
       ansible.builtin.include_tasks: roles/virt-service.yml
       tags: virt
@@ -68,14 +67,14 @@
     # YUBIKEY CONFIGURATION
     # - name: enable ssh key
     #   ansible.builtin.include_tasks: roles/ssh_keys.yml
-    #   when: 
+    #   when:
     #     - inventory_hostname in groups['Desktop']
     #     - ansible_facts['hostname'] == "cutie"
     #   tags: ssh
 
     # - name: enable GPG keys
     #   ansible.builtin.include_tasks: roles/gpg_keys.yml
-    #   when: 
+    #   when:
     #     - inventory_hostname in groups['Desktop']
     #     - ansible_facts['hostname'] == "cutie"
     #   tags: gpg
@@ -87,11 +86,10 @@
     #     - inventory_hostname in groups['Desktop']
     #     - ansible_facts['distribution'] == "Fedora"
     #     - ansible_facts['hostname'] == "cutie"
-      # tags: snapper
+    # tags: snapper
 
-#    - name: k3s setup rootless
-#      ansible.builtin.include_tasks: roles/k3s.yml
-#      when:
-#        - inventory_hostname in groups['Servers']
-#      tags: k3s
-
+    - name: k3s setup rootless
+      ansible.builtin.include_tasks: roles/k3s.yml
+      when:
+        - inventory_hostname in groups['Servers']
+      tags: k3s

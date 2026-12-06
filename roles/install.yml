@@ -47,7 +47,7 @@
       - gnupg2-scdaemon
       - pam-u2f
       - pamu2fcfg
-      
+
     state: present
 
   any_errors_fatal: true
@@ -126,12 +126,12 @@
       - btop
       - fuse
       # Virtualization Area
-      - qemu-kvm 
-      - libvirt 
-      - virt-manager 
-      - virt-install 
-      - virt-viewer 
-      - bridge-utils 
+      - qemu-kvm
+      - libvirt
+      - virt-manager
+      - virt-install
+      - virt-viewer
+      - bridge-utils
       - libguestfs-tools
       # Done
       - fuse-libs
@@ -159,7 +159,7 @@
     - inventory_hostname in groups['Desktop']
     - ansible_facts['hostname'] == 'cutie'
   become: true
-    
+
 - name: install rust lang~ for cutie (Desktop)
   ansible.builtin.command: "rustup-init --profile default --default-toolchain stable --default-host x86_64-unknown-linux-gnu -y"
   when:
@@ -196,6 +196,7 @@
       - wget
       - dnf-automatic
       - sops
+      - kernel-modules-extra
 
     state: present
 
@@ -236,4 +237,3 @@
     - inventory_hostname in groups['Desktop']
     - ansible_facts['env']['XDG_CURRENT_DESKTOP'] == "GNOME"
   become: true
-
