@@ -2,7 +2,7 @@
 
 - name: User add to libvirt group
   ansible.builtin.user:
-    name: "{{ ansible_env.USER }}"
+    name: "{{ ansible_facts['env']['USER'] }}"
     groups: libvirt
     append: yes
   become: true
