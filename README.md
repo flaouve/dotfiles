@@ -133,7 +133,12 @@ For gnome 48+
 | 16 | **Restart to...** | Adds boot options (UEFI, Windows, etc.) to the power menu |
 | 17 | **Pop Shell** | Tiling Windows this a good awkdawlkdjaw |
 | 18 | **User Avatar in Quick Settings** | Displays the user's avatar photo in the quick settings menu |
-| 20 | **Weather O'Clock** | Shows weather information alongside the clock in the 
+| 20 | **Weather O'Clock** | Shows weather information alongside the clock in the |
+| 21 | **Media Controls** | your musics top gnome panel control |
+| 22 | **Tailscale** | tailscale control but this not ggood but fine |
+| 23 | **Wiggle** | wiggle the cursor |
+| 24 | **ChromaLeon** | According to the wallpapers, it is settings the secandory colours |
+| 25 | **Tiling Shell** | tiling ... |
 
 
 ---
