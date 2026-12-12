@@ -79,3 +79,14 @@ export XDG_CACHE_HOME="$HOME/.cache"
 
 # ─── Rust ──────────────────────────────────────────────────────────────────────
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+# --- KITTY ---------------------------------------------------------------------
+#
+_kitten_fix() {
+    if [[ ${COMP_CWORD} -eq 1 ]]; then
+        local cur="${COMP_WORDS[COMP_CWORD]}"
+        local cmds="icat diff ssh transfer clipboard themes choose-fonts unicode-input hints panel show-key edit-in-kitty broadcast query-terminal"
+        COMPREPLY=( $(compgen -W "${cmds}" -- "${cur}") )
+    fi
+}
+complete -o default -F _kitten_fix kitten
