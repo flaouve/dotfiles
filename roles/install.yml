@@ -167,6 +167,21 @@
     - ansible_facts['distribution'] in ['Fedora']
     - ansible_facts['hostname'] == 'cutie'
 
+- name: install python ty for cutie (Desktop)
+  ansible.builtin.command: "uv tool install ty"
+  when:
+    - inventory_hostname in groups['Desktop']
+    - ansible_facts['distribution'] in ['Fedora']
+    - ansible_facts['hostname'] == 'cutie'
+
+
+- name: install python ruff for cutie (Desktop)
+  ansible.builtin.command: "uv tool install ruff"
+  when:
+    - inventory_hostname in groups['Desktop']
+    - ansible_facts['distribution'] in ['Fedora']
+    - ansible_facts['hostname'] == 'cutie'
+
 - name: install for (server{fedora/rockylinux})
   dnf:
     name:
