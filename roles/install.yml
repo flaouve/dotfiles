@@ -31,7 +31,6 @@
       - bat
       - uv
       - tailscale
-      - jetbrains-toolbox
       - steam
       - ansible
       - ansible-lint
