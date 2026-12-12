@@ -90,3 +90,8 @@ _kitten_fix() {
     fi
 }
 complete -o default -F _kitten_fix kitten
+
+# YUBIKEY
+#
+export SSH_ASKPASS=/usr/libexec/openssh/ssh-askpass
+export SSH_ASKPASS_REQUIRE=prefer

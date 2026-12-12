@@ -41,12 +41,12 @@
       - pcsc-lite-ccid
       - yubikey-manager
       - yubikey-touch-detector
-      - pam-u2
       - pamu2fcfg
       - gnupg2
       - gnupg2-scdaemon
       - pam-u2f
       - pamu2fcfg
+      - openssh-askpass
 
     state: present
 
