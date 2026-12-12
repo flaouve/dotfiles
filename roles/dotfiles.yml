@@ -67,6 +67,15 @@
   when: ansible_facts['distribution'] in ['Fedora', 'Rocky']
   become: false
 
+
+- name: Ensure target config directories exist
+  ansible.builtin.file:
+    path: "{{ ansible_facts['user_dir'] }}/.config/kitty"
+    state: directory
+    mode: "0755"
+  when: ansible_facts['distribution'] in ['Fedora', 'Rocky']
+  become: false
+
 - name: Copy user home dotfiles
   ansible.builtin.copy:
     src: "{{ item.src }}"
@@ -80,6 +89,8 @@
     - { src: "home/git/.gitconfig", dest: ".gitconfig" }
     - { src: "home/helix/config.toml", dest: ".config/helix/config.toml" }
     - { src: "home/helix/languages.toml", dest: ".config/helix/languages.toml" }
+    - { src: "home/kitty/kitty.conf", dest: ".config/kitty/kitty.conf" }
+    - { src: "home/kitty/current-theme.conf", dest: ".config/kitty/current-theme.conf" }
   when: ansible_facts['distribution'] in ['Fedora', 'Rocky']
 
 - name: Settings the background for gnome
