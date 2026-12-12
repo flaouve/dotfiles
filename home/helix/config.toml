@@ -1,4 +1,4 @@
-theme = "adwaita-dark"
+theme = "adwaita-transparent"
 
 [editor]
 auto-completion = true
