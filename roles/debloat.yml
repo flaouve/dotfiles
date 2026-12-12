@@ -36,6 +36,7 @@
     - nheko
     - okular
     - thunderbird
+    - ptyxis
   ignore_errors: true
   when:
     - ansible_facts['distribution'] in ['Fedora']

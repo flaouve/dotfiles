@@ -14,7 +14,7 @@
       - firewall-applet
       - gnome-tweaks
       - papirus-icon-theme
-      - ptyxis
+      - kitty
       - helix
       - cargo
       - btop
