@@ -33,7 +33,7 @@ alias hx="/bin/hx"
 alias cat="/bin/bat"
 alias top="/bin/btop"
 
-alias up="sudo dnf update -y && flatpak update -y"
+alias up="sudo dnf upgrade --refresh -y && flatpak update -y"
 alias dnfi="sudo dnf install"
 alias dnfs="dnf search"
 alias dnfr="sudo dnf remove"
