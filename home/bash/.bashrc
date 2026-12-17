@@ -40,7 +40,7 @@ alias dnfr="sudo dnf remove"
 
 alias systemctl-status="systemctl --failed"
 alias ports="ss -tulpn"
-alias myip="curl -s ifconfig.me"
+alias myip="curl -s ifconfig.me && echo"
 
 alias gs="git status"
 alias ga="git add"
