@@ -28,9 +28,15 @@
       tags: flatpak-repo
 
     - name: Install required Flatpak applications
-      ansible.builtin.include_tasks: roles/flatpak_install.yml
+      ansible.builtin.include_tasks:
+        file: roles/flatpak_install.yml
+        apply:
+          tags:
+            - flatpak-install
+        
       when: inventory_hostname in groups['Desktop']
-      tags: flatpak-install
+      tags:
+        - flatpak-install
 
     - name: Check and configure NVIDIA drivers on Fedora
       ansible.builtin.include_tasks: roles/nvidia.yml
